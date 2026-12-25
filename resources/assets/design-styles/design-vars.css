@@ -1,0 +1,33 @@
+/* =============================================================================
+   Mega template — design tokens (design-vars layer).
+   Ported from the legacy Tailwind "Mega" template (indigo / clean-white
+   coming-soon identity). Contains ONLY :root custom properties, mirroring the
+   Base/Events design-styles/design-vars.css token names.
+
+   Loaded by Base's master.blade.php as <link id="mw-template-design-vars-child">:
+   AFTER Base's default design-vars.css (so this template's identity wins) and
+   BEFORE the saved colour scheme + live_edit.css (so user/Live-Edit edits win).
+   ============================================================================= */
+:root {
+    --mw-font-family-sans-serif: Inter,"Segoe UI",system-ui,-apple-system,sans-serif;
+    --mw-primary-color: #4f46e5;
+    --mw-link-color: #4f46e5;
+    --mw-header-background-color: #ffffff;
+    --mw-header-link-color: #6b7280;
+    --mw-header-link-hover-color: #111827;
+    --mw-footer-primary-color: #111827;
+    --mw-footer-link-color: #6b7280;
+    --mw-footer-button-background-color: #4f46e5;
+    --mw-footer-button-background-hover-color: #4338ca;
+    --mw-btn-padding-block: 12px;
+    --mw-btn-padding-inline: 24px;
+    --mw-btn-background-color: #4f46e5;
+    --mw-btn-background-hover-color: #4338ca;
+    --mw-btn-border-color: #4f46e5;
+    --mw-btn-secondary-background-color: #1f2937;
+    --mw-btn-secondary-background-hover-color: #111827;
+    --mw-btn-secondary-border-color: #1f2937;
+    --mw-btn-outline-background-hover-color: #eef2ff;
+    --mw-btn-outline-text-color: #4f46e5;
+    --mw-btn-outline-border-color: #4f46e5;
+}

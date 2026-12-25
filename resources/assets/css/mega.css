@@ -1,0 +1,385 @@
+/* =============================================================================
+   Mega template — ported identity CSS.
+
+   Faithful standalone port of the legacy Tailwind "Mega" template
+   (microweber-templates/mega). The legacy markup was 100% Tailwind utility
+   classes; those are NOT dumped wholesale here (they collide with Base's
+   Bootstrap 5). Instead the template's OWN identity — the clean-white nav, the
+   indigo "coming soon" hero, the newsletter signup and the video card — is
+   reproduced with semantic .mega-* classes. The 12-column hero grid is rewritten
+   to the Bootstrap 5 row / col-lg-6 grid that Base ships.
+   ============================================================================= */
+
+:root {
+    --mega-indigo: #4f46e5;
+    --mega-indigo-dark: #4338ca;
+    --mega-indigo-50: #eef2ff;
+    --mega-ink: #111827;
+    --mega-gray-800: #1f2937;
+    --mega-gray-700: #374151;
+    --mega-gray-500: #6b7280;
+    --mega-gray-300: #d1d5db;
+    --mega-gray-200: #e5e7eb;
+    --mega-gray-100: #f3f4f6;
+    --mega-gray-50: #f9fafb;
+    --mega-wrap: 1280px;
+}
+
+body.Mega {
+    margin: 0;
+    color: var(--mega-gray-500);
+    font-family: Inter, "Segoe UI", system-ui, -apple-system, sans-serif;
+    background: #ffffff;
+    -webkit-font-smoothing: antialiased;
+}
+
+body.Mega *,
+body.Mega *::before,
+body.Mega *::after { box-sizing: border-box; }
+
+body.Mega img { max-width: 100%; }
+
+body.Mega button,
+body.Mega input { font-family: inherit; }
+
+/* Self-contained fallbacks for the few Bootstrap 5 names the hero uses
+   (row / col-lg-6 / visually-hidden), so the standalone page lays out the same
+   whether or not Base's Bootstrap bundle is present on the page. */
+.mega-hero .row {
+    display: flex;
+    flex-wrap: wrap;
+    margin-left: -16px;
+    margin-right: -16px;
+}
+
+.mega-hero .row > [class*="col-"] {
+    flex: 0 0 auto;
+    width: 100%;
+    max-width: 100%;
+    padding-left: 16px;
+    padding-right: 16px;
+}
+
+@media (min-width: 992px) {
+    .mega-hero .row > .col-lg-6 { width: 50%; }
+}
+
+body.Mega .visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+body.Mega a { text-decoration: none; }
+
+.mega-wrap {
+    width: 100%;
+    max-width: var(--mega-wrap);
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 24px;
+    padding-right: 24px;
+}
+
+/* ---------------------------------------------------------------- Header --- */
+.mega-header {
+    background: #ffffff;
+    position: relative;
+    overflow: visible;
+}
+
+.mega-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding-top: 20px;
+    padding-bottom: 20px;
+}
+
+.mega-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0;
+    font-weight: 800;
+    font-size: 24px;
+    letter-spacing: -0.02em;
+    color: var(--mega-ink);
+}
+
+.mega-brand .dot { color: var(--mega-indigo); }
+
+.mega-nav-links {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    margin-left: 40px;
+    flex: 1;
+}
+
+.mega-nav-links a {
+    font-weight: 500;
+    color: var(--mega-gray-500);
+    transition: color .15s ease;
+}
+
+.mega-nav-links a:hover { color: var(--mega-ink); }
+
+.mega-login {
+    display: inline-flex;
+    align-items: center;
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-weight: 500;
+    color: var(--mega-indigo);
+    background: #ffffff;
+    box-shadow: 0 4px 6px -1px rgba(0,0,0,.08), 0 0 0 1px rgba(0,0,0,.05);
+    transition: background .15s ease;
+}
+
+.mega-login:hover { background: var(--mega-gray-50); }
+
+.mega-nav-toggle {
+    display: none;
+    width: 44px;
+    height: 44px;
+    align-items: center;
+    justify-content: center;
+    border: 0;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #9ca3af;
+    cursor: pointer;
+}
+
+.mega-nav-toggle:hover { color: var(--mega-gray-500); background: var(--mega-gray-100); }
+
+.mega-nav-toggle svg { width: 24px; height: 24px; }
+
+/* ------------------------------------------------------------------ Hero --- */
+.mega-hero { padding: 48px 0 96px; }
+
+.mega-hero .row { align-items: center; }
+
+.mega-kicker {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    color: var(--mega-gray-500);
+}
+
+.mega-hero h1 {
+    margin: 8px 0 0;
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    font-size: clamp(36px, 5vw, 60px);
+    line-height: 1.05;
+}
+
+.mega-hero h1 .line-ink { display: block; color: var(--mega-ink); }
+.mega-hero h1 .line-indigo { display: block; color: var(--mega-indigo); }
+
+.mega-lede {
+    margin-top: 20px;
+    max-width: 34rem;
+    font-size: 20px;
+    line-height: 1.6;
+    color: var(--mega-gray-500);
+}
+
+.mega-signup { margin-top: 32px; max-width: 32rem; }
+
+.mega-signup .label {
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--mega-ink);
+    margin-bottom: 0;
+}
+
+.mega-form {
+    display: flex;
+    gap: 12px;
+    margin-top: 12px;
+    flex-wrap: wrap;
+}
+
+.mega-form input[type="email"] {
+    flex: 1 1 220px;
+    min-width: 0;
+    padding: 12px 16px;
+    font-size: 16px;
+    color: var(--mega-ink);
+    background: #ffffff;
+    border: 1px solid var(--mega-gray-300);
+    border-radius: 8px;
+    box-shadow: 0 1px 2px rgba(0,0,0,.05);
+}
+
+.mega-form input[type="email"]::placeholder { color: var(--mega-gray-500); }
+
+.mega-form input[type="email"]:focus {
+    outline: none;
+    border-color: var(--mega-indigo);
+    box-shadow: 0 0 0 3px rgba(79,70,229,.25);
+}
+
+.mega-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 24px;
+    font-size: 16px;
+    font-weight: 500;
+    color: #ffffff;
+    background: var(--mega-gray-800);
+    border: 1px solid transparent;
+    border-radius: 8px;
+    box-shadow: 0 1px 2px rgba(0,0,0,.05);
+    cursor: pointer;
+    transition: background .15s ease;
+}
+
+.mega-btn:hover { background: var(--mega-ink); }
+
+.mega-btn.indigo { background: var(--mega-indigo); }
+.mega-btn.indigo:hover { background: var(--mega-indigo-dark); }
+
+.mega-fineprint {
+    margin-top: 12px;
+    font-size: 14px;
+    color: var(--mega-gray-500);
+}
+
+.mega-fineprint a { color: var(--mega-ink); font-weight: 500; text-decoration: underline; }
+
+/* Hero media (video card + decorative dot pattern) */
+.mega-hero-media {
+    position: relative;
+    margin-top: 48px;
+}
+
+.mega-dots {
+    position: absolute;
+    top: -32px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 640px;
+    max-width: 100%;
+    /* stay within the media block (plus the 32px bleed either side) so the
+       pattern never runs down over the footer */
+    height: calc(100% + 64px);
+    color: var(--mega-gray-200);
+    z-index: 0;
+    pointer-events: none;
+}
+
+.mega-video {
+    position: relative;
+    display: block;
+    width: 100%;
+    margin: 0 auto;
+    max-width: 28rem;
+    border: 0;
+    padding: 0;
+    background: #ffffff;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 10px 15px -3px rgba(0,0,0,.1), 0 4px 6px -4px rgba(0,0,0,.1);
+    cursor: pointer;
+}
+
+.mega-video img { width: 100%; display: block; }
+
+.mega-video .play {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.mega-video .play svg { width: 80px; height: 80px; color: var(--mega-indigo); }
+
+/* ---------------------------------------------------------------- Footer --- */
+.mega-footer {
+    background: var(--mega-gray-50);
+    border-top: 1px solid var(--mega-gray-200);
+    padding: 48px 0;
+}
+
+.mega-footer .foot-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    flex-wrap: wrap;
+}
+
+.mega-footer-links {
+    display: flex;
+    gap: 32px;
+    flex-wrap: wrap;
+}
+
+.mega-footer-links a {
+    font-weight: 500;
+    color: var(--mega-gray-500);
+    transition: color .15s ease;
+}
+
+.mega-footer-links a:hover { color: var(--mega-ink); }
+
+.mega-copy {
+    margin-top: 24px;
+    font-size: 14px;
+    color: var(--mega-gray-500);
+}
+
+/* --------------------------------------------------------------- Responsive */
+/* Legacy: the media column has no top offset on desktop (lg:mt-0) and the
+   dot pattern is a below-desktop decoration only (lg:hidden). */
+@media (min-width: 992px) {
+    .mega-hero-media { margin-top: 0; }
+    .mega-dots { display: none; }
+}
+
+@media (max-width: 767.98px) {
+    .mega-nav-links { display: none; }
+    .mega-login { display: none; }
+    .mega-nav-toggle { display: inline-flex; }
+
+    .mega-nav-links.open {
+        display: flex;
+        position: absolute;
+        top: 100%;
+        left: 12px;
+        right: 12px;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 4px;
+        margin: 0;
+        padding: 12px;
+        background: #ffffff;
+        border-radius: 12px;
+        box-shadow: 0 10px 15px -3px rgba(0,0,0,.1), 0 0 0 1px rgba(0,0,0,.05);
+        z-index: 30;
+    }
+
+    .mega-nav-links.open a {
+        display: block;
+        width: 100%;
+        padding: 8px 12px;
+        border-radius: 8px;
+        color: var(--mega-gray-700);
+    }
+
+    .mega-nav-links.open a:hover { background: var(--mega-gray-50); color: var(--mega-ink); }
+}

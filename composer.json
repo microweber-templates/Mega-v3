@@ -1,0 +1,24 @@
+{
+    "name": "microweber-templates/mega",
+    "description": "Mega — a standalone child of the Base template.",
+    "type": "microweber-template",
+    "authors": [
+        {
+            "name": "Microweber Team",
+            "email": "info@microweber.com"
+        }
+    ],
+    "keywords": [
+        "website",
+        "cms",
+        "template",
+        "mega",
+        "child",
+        "base"
+    ],
+    "extra": {
+        "preview_url": "https://mega.sites.microweber.page/",
+        "target-dir": "Mega"
+    },
+    "license": "MIT"
+}

@@ -1,0 +1,11 @@
+{
+    "name": "Mega",
+    "alias": "mega",
+    "description": "Mega \u2014 a standalone child of the Base template.",
+    "keywords": [],
+    "priority": 100,
+    "providers": [
+        "Templates\\Mega\\Providers\\MegaTemplateServiceProvider"
+    ],
+    "files": []
+}
