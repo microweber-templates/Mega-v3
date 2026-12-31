@@ -58,7 +58,7 @@ description: Mega home page
                                 <span class="line-ink">Data to enrich your</span>
                                 <span class="line-indigo">online business</span>
                             </h1>
-                            <p class="mega-lede">Anim aute id magna aliqua ad ad non deserunt sunt. Qui irure qui lorem cupidatat commodo. Elit sunt amet fugiat veniam occaecat fugiat aliqua ad ad non deserunt sunt.</p>
+                            <p class="mega-lede">Turn raw data into clear, actionable insight. Mega brings all your customer and product information together in one place, so your whole team can make smarter decisions &mdash; faster.</p>
                             <div class="mega-signup">
                                 <p class="label">Sign up to get notified when it&rsquo;s ready.</p>
                                 <form class="mega-form" action="#" method="post" onsubmit="return false">
